@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Material Supply Intelligence Dashboard
 
-## Getting Started
+A Tableau-style interactive web dashboard for construction materials procurement, delivery, supplier, quality, invoice and programme performance. Built with Next.js, TypeScript and Recharts and deployed on Vercel.
 
-First, run the development server:
+> **Data disclosure:** The underlying dataset is fully synthetic and models construction-material operations in Kent, United Kingdom. No supplier, project, site or financial result is a real company record.
+
+## Management views
+
+- Executive overview: procurement, OTIF, delivery, loss, invoice and programme KPIs
+- Supplier and commercial: classifications, PO-line OTIF, exception exposure and action register
+- Delivery operations: required-date lateness separated from appointment/gate performance, with explicit timestamp coverage
+- Materials and programme: material loss, fixed-basket price trend, supplier exposure and cumulative task-level impact
+
+## Validated scope
+
+- 18 source tables and 135,976 raw rows
+- 15,652 purchase-order lines and £171,665,837.53 procurement spend
+- 6,719 deliveries; 4,538 appointment-analysis eligible events
+- 35 suppliers classified, including insufficient-volume exclusions
+- 23 analytical tests passed
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production validation:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The dashboard consumes a static, processed analytical data asset in `public/dashboard-data.json`; raw CSV files are not included or modified.
